@@ -23,7 +23,7 @@ the Berlin Fire Brigade.
 | **LOR** | Lebensweltlich orientierte Räume: Berlin's official small-area geography. Three levels: Prognoseraum (~58), Bezirksregion (~140), Planungsraum (~540). Revised in 2021. |
 | **NEF** | Notarzteinsatzfahrzeug: rapid-response car bringing an emergency physician to the scene (rendezvous system; the patient is transported by an RTW). |
 | **Notarzt** | Emergency physician. |
-| **Notfallkategorie (RD1–RD5)** | Berlin emergency category derived from the dispatch code. It determines which resources are dispatched. RD1/RD2 count as “critical”, RD5 is forwarded to third parties (e.g. the KV). |
+| **Notfallkategorie (RD1–RD5)** | Berlin emergency category derived from the dispatch code. Introduced operationally on 25 March 2025; the open data report RD1–RD5 counts back to 2018, presumably mapped retroactively. It determines which resources are dispatched. Since then RD1/RD2 count as “critical”; RD5 is handed over to third parties (in practice the KV). |
 | **Notfallreform** | Planned German federal reform of emergency care, including closer integration of 112 and the KV out-of-hours service (116117). |
 | **Notverlegung** | Emergency inter-facility transfer. |
 | **Planungsraum** | Smallest LOR level (~540 areas); the finest spatial unit in the open data. |
@@ -32,4 +32,4 @@ the Berlin Fire Brigade.
 | **Sonderrechte / Sondersignal** | Driving with blue lights and siren. |
 | **Vorhaltung** | Resource provision: how many vehicles are staffed where and when. |
 | **Wache** | Fire/ambulance station. |
-| **Zeitvorgabe** | Response-time target (share of critical missions reached within a given time). |
+| **Zeitvorgabe / Erreichungsgrad** | Response-time target and the share of missions that meet it. Berlin's planning target for EMS: 10 minutes in 90 % of cases. |

@@ -97,7 +97,8 @@ NOTES: dict[str, list[str]] = {
         "2026 is incomplete (see the manifest for the data state).",
     ],
     "mission_daily": [
-        "The definition of “critical” changed on 2025-03-25: before, `mission_count_ems_critical` "
+        "The definition of “critical” changed on 2025-03-25, the day the new emergency categories "
+        "were introduced: before, `mission_count_ems_critical` "
         "≈ RD1–RD4 (≈96 % of EMS missions); from then on ≈ RD1+RD2 (≈60 %). All `*_critical_*` "
         "columns change meaning on that day. See reports/01_exploratory_analysis.",
         "Eight days of 2026 are missing (e.g. 2026-01-23, 2026-11-19).",
@@ -111,7 +112,9 @@ NOTES: dict[str, list[str]] = {
     "regional_planning_room": [
         "IDs match the LOR geography valid from 2021-01-01 exactly in every year, including "
         "2018–2020 (checked against the Geoportal Berlin geometries).",
-        "Time-goal columns (`*_timegoal_*`): the target value is not documented upstream.",
+        "Time-goal columns (`*_timegoal_*`): the target is not documented in the open data; the "
+        "planning target agreed with the Senate is 10 min in 90 % of cases (Berliner Feuerwehr in "
+        "Zahlen 2025).",
         "Definition change of “critical” on 2025-03-25; 2025 mixes both definitions.",
     ],
     "turnout_times": [

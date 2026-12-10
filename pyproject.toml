@@ -3,6 +3,8 @@ name = "rdsim"
 version = "0.1.0"
 description = "Discrete-event simulation of the Berlin emergency medical service, based on Berlin Fire Brigade open data"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "polars>=1.20",

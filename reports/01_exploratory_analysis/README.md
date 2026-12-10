@@ -9,8 +9,9 @@ are in the generated [tables](tables.md).*
 
 - **Demand keeps rising.** Berlin's EMS handled 1,379 missions per day in 2025, 16 % more
   than in 2018. 2026 is running another 3 % higher.
-- **The published response-time improvement in 2025 is mostly a definition change.** On
-  25 March 2025 the fire brigade narrowed what counts as a “critical” mission, from
+- **The published response-time improvement in 2025 is mostly a definition change.** With
+  the new emergency categories introduced on 25 March 2025, the open data narrowed what
+  counts as a “critical” mission, from
   roughly emergency categories RD1–RD4 (96 % of EMS missions) to RD1+RD2 (60 %). Since
   then the published median for critical missions has fallen by 24 s and the share within
   the time goal has risen from 47 % to 60 %. A definition-stable measure, the
@@ -64,22 +65,28 @@ roughly one, two to three, and four to six years of recent growth.
 
 Until 24 March 2025, the published count of critical EMS missions matched the sum of
 emergency categories RD1–RD4 (ratio 1.01 over the preceding 60 days). From 25 March 2025
-it matches RD1+RD2 (ratio 1.03 over the following 60 days). Overnight, the critical share of all EMS
-missions fell from 96 % to 60 %. On the same day RD4 roughly halved and RD3 grew, so the
+it matches RD1+RD2 (ratio 1.03 over the following 60 days). Overnight, the critical share
+of all EMS missions fell from 96 % to 60 %. On the same day RD4 roughly halved and RD3 grew, so the
 mapping of dispatch codes to categories was revised at the same time.
 
-The upstream documentation does not mention the change. It matters because every
-published series for “critical” missions changes meaning on that day: the daily, monthly
-and yearly response times, the time-goal counts per planning room, and the alerts in the
-turnout-time data.
+The date is no coincidence. On 25 March 2025 the fire brigade introduced five new
+emergency categories that decide which resources are sent, from an emergency physician for
+immediately life-threatening cases to a paramedic crew for minor ones. The change was
+announced in advance and covered by the press ([Ärzte Zeitung][az], [Tagesspiegel][ts],
+[Berliner Zeitung][bz]). The open data report RD1–RD5 counts back to 2018, so the
+earlier years were presumably mapped to the categories retroactively. What the open data
+documentation does not say is that the published “critical” series changes its meaning on
+that day. That affects every series for “critical” missions: the daily, monthly and yearly
+response times, the time-goal counts per planning room, and the alerts in the turnout-time
+data.
 
 ![Median response time, monthly](figures/03_response_published_vs_stable.png)
 
 The orange line is the published median for critical missions. The blue line is the
 median for missions with AMPDS level D or E, which is computed from the individual
 missions and does not depend on Berlin's definition of “critical”. Before the break both
-lines move together, typically 30–45 s apart. After the break the published series drops onto the
-stable one. Year on year:
+lines move together, typically 30–45 s apart. After the break the published series drops
+onto the stable one. Year on year:
 
 | | 2024 | 2025 | 2026 (to early Dec) |
 |---|---|---|---|
@@ -88,8 +95,17 @@ stable one. Year on year:
 | Median, AMPDS level D/E | 569 s | 562 s | 565 s |
 
 The published 2025 figures mix both definitions (old until 24 March, new afterwards).
-The time-goal shares from 2025 on are not comparable with earlier years. The target value
-itself is not documented upstream.
+The time-goal shares from 2025 on are not comparable with earlier years. The open data do
+not document the target itself. The planning target agreed between the Senate and the fire
+brigade is 10 minutes in 90 % of cases ([Berliner Feuerwehr in Zahlen 2025][bfz]).
+
+The fire brigade's own 2025 overview reports an average of 10.68 minutes (641 s) and a
+48.8 % achievement rate for *Notfallrettung*, without saying which missions and which year
+these refer to. Those figures match none of the open-data series exactly. In 2025 the
+published “critical” series reaches 60.1 % with a mean of 621 s, and all EMS missions reach
+46.7 % within 600 s with a mean of 658 s. The 2024 “critical” values (47.3 %, 649 s) are
+closest. The official overview, at least, shows no jump comparable to the published 2025
+open-data series.
 
 ## 3 Response times by urgency
 
@@ -196,6 +212,18 @@ make all                              # data, Parquet, data dictionary, tests
 uv run scripts/download_geo.py        # LOR geometries
 uv run scripts/build_eda_report.py    # figures and tables of this report
 ```
+
+## Sources
+
+[az]: https://www.aerztezeitung.de/Politik/Berliner-Feuerwehr-arbeitet-mit-neuen-Notfallkategorien-456863.html
+[ts]: https://www.tagesspiegel.de/berlin/wegen-rekordzahl-bei-einsatzen-berliner-feuerwehr-fuhrt-neues-triage-system-ein-13281070.html
+[bz]: https://www.berliner-zeitung.de/mensch-metropole/neues-rettungssystem-in-berlin-schnellere-hilfe-bei-infarkt-wer-schnupfen-hat-muss-warten-li.2310552
+[bfz]: https://www.berliner-feuerwehr.de/ueber-uns/berliner-feuerwehr-in-zahlen-2024-1/
+
+- Ärzte Zeitung, 27 Feb 2025: “Berliner Feuerwehr arbeitet mit neuen Notfallkategorien”.
+- Tagesspiegel: “Wegen Rekordzahl bei Einsätzen: Berliner Feuerwehr führt neues Triage-System ein”.
+- Berliner Zeitung: “Neues Rettungssystem in Berlin: Schnellere Hilfe bei Infarkt”.
+- Berliner Feuerwehr: “Berliner Feuerwehr in Zahlen 2025” (accessed 10 Dec 2026).
 
 ## Data credits
 

@@ -115,7 +115,7 @@ Yearly figures per planning room (LOR Planungsraum, ~540).
 **Notes**
 
 - IDs match the LOR geography valid from 2021-01-01 exactly in every year, including 2018–2020 (checked against the Geoportal Berlin geometries).
-- Time-goal columns (`*_timegoal_*`): the target value is not documented upstream.
+- Time-goal columns (`*_timegoal_*`): the target is not documented in the open data; the planning target agreed with the Senate is 10 min in 90 % of cases (Berliner Feuerwehr in Zahlen 2025).
 - Definition change of “critical” on 2025-03-25; 2025 mixes both definitions.
 
 ### `regional_district_area`
@@ -306,7 +306,7 @@ City-wide mission counts and response times per day.
 
 **Notes**
 
-- The definition of “critical” changed on 2025-03-25: before, `mission_count_ems_critical` ≈ RD1–RD4 (≈96 % of EMS missions); from then on ≈ RD1+RD2 (≈60 %). All `*_critical_*` columns change meaning on that day. See reports/01_exploratory_analysis.
+- The definition of “critical” changed on 2025-03-25, the day the new emergency categories were introduced: before, `mission_count_ems_critical` ≈ RD1–RD4 (≈96 % of EMS missions); from then on ≈ RD1+RD2 (≈60 %). All `*_critical_*` columns change meaning on that day. See reports/01_exploratory_analysis.
 - Eight days of 2026 are missing (e.g. 2026-01-23, 2026-11-19).
 - `mission_count_rd5` equals `kv_daily.Fälle_an_KV_abgegeben` on almost all days.
 

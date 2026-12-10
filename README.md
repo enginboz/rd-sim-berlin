@@ -85,4 +85,5 @@ fire brigade, e.g. “BFw Mission Data Daily, Berliner Feuerwehr, Berlin 2024”
 LOR geometries: Amt für Statistik Berlin-Brandenburg via Geoportal Berlin,
 [CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/).
 
-The licence for the code in this repository has not been chosen yet.
+Code: [MIT licence](LICENSE). The licence covers the code and the texts written for this
+project; the data keep their own licences as listed above.
