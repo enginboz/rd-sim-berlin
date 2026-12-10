@@ -1,0 +1,21 @@
+# Daten werden per Skript erzeugt
+/data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Notebooks / Editor
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+
+# private working notes
+/PLAN.md
