@@ -72,8 +72,8 @@ mapping of dispatch codes to categories was revised at the same time.
 The date is no coincidence. On 25 March 2025 the fire brigade introduced five new
 emergency categories that decide which resources are sent, from an emergency physician for
 immediately life-threatening cases to a paramedic crew for minor ones. The change was
-announced in advance and covered by the press ([Ärzte Zeitung][az], [Tagesspiegel][ts],
-[Berliner Zeitung][bz]). The open data report RD1–RD5 counts back to 2018, so the
+announced in February ([Ärzte Zeitung][az]) and reported on the day it took effect
+([Berliner Zeitung][bz]). The open data report RD1–RD5 counts back to 2018, so the
 earlier years were presumably mapped to the categories retroactively. What the open data
 documentation does not say is that the published “critical” series changes its meaning on
 that day. That affects every series for “critical” missions: the daily, monthly and yearly
@@ -216,13 +216,14 @@ uv run scripts/build_eda_report.py    # figures and tables of this report
 ## Sources
 
 [az]: https://www.aerztezeitung.de/Politik/Berliner-Feuerwehr-arbeitet-mit-neuen-Notfallkategorien-456863.html
-[ts]: https://www.tagesspiegel.de/berlin/wegen-rekordzahl-bei-einsatzen-berliner-feuerwehr-fuhrt-neues-triage-system-ein-13281070.html
 [bz]: https://www.berliner-zeitung.de/mensch-metropole/neues-rettungssystem-in-berlin-schnellere-hilfe-bei-infarkt-wer-schnupfen-hat-muss-warten-li.2310552
 [bfz]: https://www.berliner-feuerwehr.de/ueber-uns/berliner-feuerwehr-in-zahlen-2024-1/
 
-- Ärzte Zeitung, 27 Feb 2025: “Berliner Feuerwehr arbeitet mit neuen Notfallkategorien”.
-- Tagesspiegel: “Wegen Rekordzahl bei Einsätzen: Berliner Feuerwehr führt neues Triage-System ein”.
-- Berliner Zeitung: “Neues Rettungssystem in Berlin: Schnellere Hilfe bei Infarkt”.
+- Ärzte Zeitung, 27 Feb 2025: “Berliner Feuerwehr arbeitet mit neuen Notfallkategorien”
+  (announcement, start planned for 25 March).
+- Berliner Zeitung, 25 Mar 2025: “Neues Rettungssystem in Berlin: Schnellere Hilfe bei
+  Infarkt – wer Schnupfen hat, muss warten” (switch in effect from that morning; partly
+  paywalled).
 - Berliner Feuerwehr: “Berliner Feuerwehr in Zahlen 2025” (accessed 10 Dec 2026).
 
 ## Data credits
