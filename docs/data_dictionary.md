@@ -114,8 +114,9 @@ Yearly figures per planning room (LOR Planungsraum, ~540).
 
 **Notes**
 
-- Every year has 542 planning rooms with 8-digit IDs, including years before 2021. This is probably the 2021 LOR version applied retroactively; to be checked against the geometries in phase 2.
+- IDs match the LOR geography valid from 2021-01-01 exactly in every year, including 2018–2020 (checked against the Geoportal Berlin geometries).
 - Time-goal columns (`*_timegoal_*`): the target value is not documented upstream.
+- Definition change of “critical” on 2025-03-25; 2025 mixes both definitions.
 
 ### `regional_district_area`
 
@@ -233,6 +234,7 @@ Alerts and mean turnout time (s) per station and vehicle type, quarterly.
 
 - Only alerts at the station for critical missions where the vehicle turned out; volunteer fire brigade alerts are filtered out.
 - The number of stations varies slightly by quarter (≈70–74).
+- From Q2 2025 only alerts under the narrower definition of “critical” are counted; RTW alerts per quarter drop from ≈85 k to ≈52 k.
 
 ### `turnout_times_current`
 
@@ -302,6 +304,12 @@ City-wide mission counts and response times per day.
 | `response_time_technical_rescue_median` | Float64 | 0.0 % | 727 | 542.0 … 1,181.0 (median 780.0) | Median response time for technical rescue missions |
 | `response_time_technical_rescue_std` | Float64 | 0.0 % | 3,256 | 149.5 … 538.3 (median 362.4) | Standard deviation of the response times for technical rescue missions |
 
+**Notes**
+
+- The definition of “critical” changed on 2025-03-25: before, `mission_count_ems_critical` ≈ RD1–RD4 (≈96 % of EMS missions); from then on ≈ RD1+RD2 (≈60 %). All `*_critical_*` columns change meaning on that day. See reports/01_exploratory_analysis.
+- Eight days of 2026 are missing (e.g. 2026-01-23, 2026-11-19).
+- `mission_count_rd5` equals `kv_daily.Fälle_an_KV_abgegeben` on almost all days.
+
 ### `mission_monthly`
 
 City-wide mission counts and response times per month (date = first of month).
@@ -343,6 +351,10 @@ City-wide mission counts and response times per month (date = first of month).
 | `response_time_technical_rescue_mean` | Float64 | 0.0 % | 108 | 793.3 … 952.8 (median 877.8) | Average response time for technical rescue missions |
 | `response_time_technical_rescue_median` | Float64 | 0.0 % | 89 | 687.0 … 886.0 (median 787.2) | Median response time for technical rescue missions |
 | `response_time_technical_rescue_std` | Float64 | 0.0 % | 108 | 322.8 … 405.5 (median 370.0) | Standard deviation of the response times for technical rescue missions |
+
+**Notes**
+
+- Definition change of “critical” on 2025-03-25, see `mission_daily`.
 
 ### `mission_yearly`
 
@@ -387,7 +399,7 @@ City-wide mission counts and response times per year.
 
 **Notes**
 
-- `mission_count_ems_critical` drops sharply in 2025 (459 k → 330 k) while total EMS missions keep rising. The definition of “critical” probably changed (introduction of emergency categories RD1–RD5?). The upstream description counts RD1 and RD2 as “critical”. Resolve before comparing time series.
+- Definition change of “critical” on 2025-03-25, see `mission_daily`. The 2025 values mix both definitions.
 
 ### `mission_yearly_emergency_categories`
 

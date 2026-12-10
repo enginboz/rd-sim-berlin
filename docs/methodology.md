@@ -67,7 +67,7 @@ matter.
 | Vehicles per station / shift plans unknown | Estimate from alerts per station, then calibrate; public planning documents where available |
 | Travel time with blue lights | OSRM car travel time × factor (calibrated parameter) |
 | Hospital transport and return | Included in the commitment time (simplification; vehicle becomes available at its station) |
-| Which missions count as “critical” | Upstream counts RD1 and RD2 as critical; the 2025 break in the critical series has to be resolved first (see below) |
+| Which missions count as “critical” | Changed on 2025-03-25 from ≈RD1–RD4 to RD1+RD2. The model outputs both definitions; definition-stable comparisons use AMPDS determinant levels |
 
 ## Simulation model (SimPy)
 
@@ -86,25 +86,33 @@ matter.
 
 ## Calibration and validation
 
-- **Calibrate on 2024:** fit free parameters (vehicles per station, blue-light factor)
-  so the city-wide distribution and median match.
-- **Validate on 2025:** compare medians per planning room (MAE, correlation, map of
-  deviations).
+- **Calibrate on 2024:** the last complete year under one definition of “critical”. Fit
+  free parameters (vehicles per station, blue-light factor) so the city-wide distribution
+  and median match.
+- **Validate on 2025/2026:** per-mission response-time distributions by AMPDS level and
+  district for 2025 (definition-stable), and medians per planning room for 2026 (new
+  definition): MAE, correlation, map of deviations. The 2025 planning-room figures mix
+  two definitions and are not used for validation.
+- **Same window:** simulated response times are cut to the published 120–1919 s window
+  before comparison.
 - **Sensitivity analysis:** hourly profile, commitment time, blue-light factor.
 - **Replications:** several runs per scenario, reported with confidence intervals.
 
-## Findings from data preparation
+## Findings from data preparation and exploratory analysis
 
-Details in the [data dictionary](data_dictionary.md):
+Details in the [exploratory report](../reports/01_exploratory_analysis/README.md) and the
+[data dictionary](data_dictionary.md):
 
-- The number of critical EMS missions drops sharply in 2025 (459 k → 330 k) while total
-  EMS missions keep rising, so the definition of “critical” has probably changed. This
-  decides which years are comparable and which year to calibrate on.
+- **Definition change on 2025-03-25:** “critical” went from ≈RD1–RD4 (96 % of EMS
+  missions) to RD1+RD2 (60 %). Most of the published 2025 improvement in response times
+  and time-goal share is due to this change.
 - `response_time` per mission lies between ≈120 s and exactly 1919 s, so upstream
-  filters or caps it. Simulated distributions have to be compared within the same window.
-- All years use 542 planning rooms with the same 8-digit IDs, probably the 2021 LOR
-  version applied retroactively.
-- Dispatch codes are missing for 17–21 % of missions in 2018–2020 and 4–7 % later.
+  filters or caps it.
+- The planning-room IDs match the LOR 2021 geography exactly in all years.
+- Dispatch codes are missing for 13–20 % of EMS missions in 2018–2020 and below 3 % later.
+- Emergency category RD5 is in practice the handover to the KV; ≈8 % of EMS missions are
+  potentially transferable but not handed over.
+- Mean RTW turnout time per station ranges from 62 s to 141 s (2025).
 
 ## Limitations
 

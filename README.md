@@ -7,6 +7,7 @@ achieve compared with option B?* For example: more demand, handing low-urgency c
 the out-of-hours medical service, an additional ambulance, a station closure, or faster
 turnout.
 
+- **[Exploratory analysis](reports/01_exploratory_analysis/README.md): response times 2018–2026, and a definition change that looks like an improvement**
 - [Methodology](docs/methodology.md): questions, data, assumptions, model, validation
 - [Data dictionary](docs/data_dictionary.md): every dataset and field
 - [Glossary](docs/glossary.md): German EMS terms (RTW, NEF, Hilfsfrist, KV, …)
@@ -18,8 +19,8 @@ A private learning project using public data only.
 | Phase | Content | Status |
 |---|---|---|
 | 0 – Setup | repo, environment, download, Parquet, data dictionary | ✅ done |
-| 1 – Exploratory analysis | response times by year, urgency and district; trend; map by planning room; turnout times; KV share | next |
-| 2 – Geodata | LOR geometries, stations, population grid, OSRM travel-time matrix | |
+| 1 – Exploratory analysis | response times by year, urgency and district; trend; map by planning room; turnout times; KV share | ✅ [report](reports/01_exploratory_analysis/README.md) |
+| 2 – Geodata | LOR geometries (done), stations, population grid, OSRM travel-time matrix | next |
 | 3 – Minimal model | SimPy model, ambulances only, one day → one year | |
 | 4 – Calibration & validation | calibrate on 2024, validate on 2025 per planning room | |
 | 5 – Scenarios | the five questions, with replications | |
@@ -30,7 +31,7 @@ A private learning project using public data only.
 Requires [uv](https://docs.astral.sh/uv/), which installs Python 3.12 itself.
 
 ```bash
-make all          # = uv sync + download + Parquet + data dictionary + tests
+make all          # = uv sync + downloads + Parquet + data dictionary + report + tests
 ```
 
 Step by step:
@@ -40,6 +41,8 @@ uv sync
 uv run scripts/download_bf_data.py         # ≈660 MB into data/raw/bf_open_data/
 uv run scripts/build_parquet.py            # → data/processed/bf/*.parquet (≈16 MB)
 uv run scripts/build_data_dictionary.py    # → docs/data_dictionary.md
+uv run scripts/download_geo.py             # LOR geometries → data/raw/geo/
+uv run scripts/build_eda_report.py         # figures and tables of the exploratory report
 uv run pytest
 ```
 
@@ -66,11 +69,12 @@ missions = load("missions", lazy=True)     # polars.LazyFrame
 
 ```
 scripts/            entry points (download, Parquet, data dictionary)
-src/rdsim/          library: paths, download, io, dictionary (more modules to come)
+src/rdsim/          library: paths, download, io, dictionary, geo, analysis, plotting
 docs/               methodology, glossary, data dictionary (generated)
 tests/              pytest
 notebooks/          exploration, not the source of truth
-reports/, app/      case study / dashboard (later)
+reports/            exploratory report; case study later
+app/                dashboard (later)
 ```
 
 ## Data and licence
@@ -78,5 +82,7 @@ reports/, app/      case study / dashboard (later)
 Data: Berliner Feuerwehr, BF-Open-Data, licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Citation as suggested by the
 fire brigade, e.g. “BFw Mission Data Daily, Berliner Feuerwehr, Berlin 2024”.
+LOR geometries: Amt für Statistik Berlin-Brandenburg via Geoportal Berlin,
+[CC BY 3.0 DE](https://creativecommons.org/licenses/by/3.0/de/).
 
 The licence for the code in this repository has not been chosen yet.

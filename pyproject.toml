@@ -8,6 +8,8 @@ dependencies = [
     "polars>=1.20",
     "pyarrow>=18",
     "fastexcel>=0.12",
+    "matplotlib>=3.11.2",
+    "geopandas>=1.2.1",
 ]
 
 [dependency-groups]

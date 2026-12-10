@@ -96,22 +96,30 @@ NOTES: dict[str, list[str]] = {
         "`dispatchcode_*` is missing for 17–21 % of missions in 2018–2020 and 4–7 % from 2021.",
         "2026 is incomplete (see the manifest for the data state).",
     ],
+    "mission_daily": [
+        "The definition of “critical” changed on 2025-03-25: before, `mission_count_ems_critical` "
+        "≈ RD1–RD4 (≈96 % of EMS missions); from then on ≈ RD1+RD2 (≈60 %). All `*_critical_*` "
+        "columns change meaning on that day. See reports/01_exploratory_analysis.",
+        "Eight days of 2026 are missing (e.g. 2026-01-23, 2026-11-19).",
+        "`mission_count_rd5` equals `kv_daily.Fälle_an_KV_abgegeben` on almost all days.",
+    ],
+    "mission_monthly": ["Definition change of “critical” on 2025-03-25, see `mission_daily`."],
     "mission_yearly": [
-        "`mission_count_ems_critical` drops sharply in 2025 (459 k → 330 k) while total EMS "
-        "missions keep rising. The definition of “critical” probably changed (introduction of "
-        "emergency categories RD1–RD5?). The upstream description counts RD1 and RD2 as "
-        "“critical”. Resolve before comparing time series.",
+        "Definition change of “critical” on 2025-03-25, see `mission_daily`. The 2025 values "
+        "mix both definitions.",
     ],
     "regional_planning_room": [
-        "Every year has 542 planning rooms with 8-digit IDs, including years before 2021. This "
-        "is probably the 2021 LOR version applied retroactively; to be checked against the "
-        "geometries in phase 2.",
+        "IDs match the LOR geography valid from 2021-01-01 exactly in every year, including "
+        "2018–2020 (checked against the Geoportal Berlin geometries).",
         "Time-goal columns (`*_timegoal_*`): the target value is not documented upstream.",
+        "Definition change of “critical” on 2025-03-25; 2025 mixes both definitions.",
     ],
     "turnout_times": [
         "Only alerts at the station for critical missions where the vehicle turned out; "
         "volunteer fire brigade alerts are filtered out.",
         "The number of stations varies slightly by quarter (≈70–74).",
+        "From Q2 2025 only alerts under the narrower definition of “critical” are counted; "
+        "RTW alerts per quarter drop from ≈85 k to ≈52 k.",
     ],
     "call_daily": [
         "From 2024 only. Calls handled by the fallback system (e.g. New Year's Eve 24/25) are "
