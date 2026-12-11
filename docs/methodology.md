@@ -40,8 +40,11 @@ plus a flat 2 minutes for call-taking and dispatch.
 
 ### Geodata (phase 2)
 
+Built and documented in [geodata.md](geodata.md), with sources, licences and known gaps.
+
+
 - **Stations:** Geoportal Berlin, “Feuerwehr Standorte und Einsatzbereiche” (WFS,
-  dl-de-by-2.0).
+  dl-de/zero-2.0).
 - **Planning rooms (LOR):** Geoportal Berlin. The LOR geography changed in 2021, so the
   IDs in the fire brigade data must be matched to the right version.
 - **Population:** Census 2022, 100 m grid (alternatively population per LOR from the

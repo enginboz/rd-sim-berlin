@@ -1,12 +1,15 @@
-"""Download geodata into data/raw/geo/.
+"""Download geodata into data/raw/geo/: LOR 2021 geometries, fire/ambulance stations,
+Census 2022 population (100 m grid) and the OpenStreetMap extract for Berlin.
 
-Currently: LOR 2021 geometries (planning rooms, district areas, prediction areas) from
-the Geoportal Berlin WFS. Stations, population and the road network follow in phase 2.
-
-    uv run scripts/download_geo.py
+    uv run scripts/download_geo.py            # skip files that are already present
+    uv run scripts/download_geo.py --force    # download everything again
 """
 
-from rdsim.geo import download_lor
+import argparse
+
+from rdsim.geo import download_geo
 
 if __name__ == "__main__":
-    download_lor()
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap.add_argument("--force", action="store_true", help="download again even if present")
+    download_geo(skip_existing=not ap.parse_args().force)
